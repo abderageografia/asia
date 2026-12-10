@@ -557,10 +557,10 @@ function mainMap(){
   for(const f of [...DATA].sort((a,b)=>Number(MICRO.has(a.id))-Number(MICRO.has(b.id))))makeCountry(land,f,mainProject,'main');
   for(const f of DATA)label(svg,f,mainProject(f.anchor),mainProject(f.anchor));
   for(const [name,point] of [
-    ['OCÉANO ÍNDICO',[78,-2]],['OCÉANO PACÍFICO',[135,20]]
+    ['OCÉANO ÍNDICO',[78,-2]],['OCÉANO PACÍFICO',[139,17]]
   ]){
     const [x,y]=mainProject(point);
-    svg.append(el('text',{x,y,class:'water','pointer-events':'none'},name));
+    svg.append(el('text',{x,y,class:'water','text-anchor':name==='OCÉANO PACÍFICO'?'end':'start','pointer-events':'none'},name));
   }
 }
 function westMap(){
